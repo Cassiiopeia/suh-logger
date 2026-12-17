@@ -209,7 +209,7 @@ jobs:
 
       - name: Summary 파일 업로드
         if: steps.detect_summary.outputs.summary_found == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pr-content
           path: pr_body.md
@@ -299,7 +299,7 @@ jobs:
 
       - name: 폴백 Summary 파일 업로드
         if: steps.generate.outputs.summary_found == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pr-content
           path: pr_body.md
