@@ -1,7 +1,29 @@
 # Changelog
 
-**현재 버전:** 3.0.2  
-**마지막 업데이트:** 2026-10-12T04:12:02Z  
+**현재 버전:** 3.0.3  
+**마지막 업데이트:** 2026-12-18T01:19:46Z  
+
+---
+
+## [3.0.3] - 2026-12-18
+
+**PR:** #98  
+
+**기타**
+- raise the Gradle wrapper to 8.14.3, the minimum Gradle for Kotlin Gradle Plugin 2.5.0
+- Bump org.aspectj:aspectjweaver from 1.9.22.1 to 1.9.27
+- Bump the build-tools group with 2 updates
+- Bump the jackson group with 2 updates
+- Bump jakarta.servlet:jakarta.servlet-api from 6.0.0 to 6.1.0
+- fix : release workflow cannot start on public repositories, use pull_request with a same-repository guard
+- Bump actions/download-artifact from 4 to 8
+- Bump actions/upload-artifact from 4 to 7
+- Bump gradle/wrapper-validation-action from 2 to 3
+- Bump the jackson group across 1 directory with 2 updates
+- Bump the build-tools group across 1 directory with 3 updates
+- Bump com.tngtech.archunit:archunit-junit5 from 1.4.1 to 1.5.1
+- Bump actions/checkout from 5 to 7
+- Bump actions/github-script from 7 to 9
 
 ---
 
