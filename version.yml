@@ -40,13 +40,13 @@
 # - The version is always synced automatically to the highest one
 # ===================================================================
 
-version: "3.0.4"
-version_code: 11 # app build number
+version: "3.0.5"
+version_code: 12 # app build number
 project_types: ["spring"]   # array of types, first entry is primary, safe to edit by hand
 project_paths:                # project folder per type (relative to the repo root)
   spring: "."   # build.gradle
 metadata:
-  last_updated: "2026-12-19 07:17:25"
+  last_updated: "2026-12-19 09:44:29"
   last_updated_by: "Cassiiopeia"
   default_branch: "main"
   deploy_branch: "develop"

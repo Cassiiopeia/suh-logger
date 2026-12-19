@@ -1,7 +1,20 @@
 # Changelog
 
-**현재 버전:** 3.0.4  
-**마지막 업데이트:** 2026-12-19T07:17:25Z  
+**현재 버전:** 3.0.5  
+**마지막 업데이트:** 2026-12-19T09:44:30Z  
+
+---
+
+## [3.0.5] - 2026-12-19
+
+**PR:** #107  
+
+**기타**
+- Bump the spring group across 1 directory with 9 updates
+- Bump org.slf4j:slf4j-api from 2.0.17 to 2.0.20
+- Bump ch.qos.logback:logback-classic from 1.5.18 to 1.6.8
+- Bump org.junit:junit-bom from 5.11.4 to 6.1.3
+- Bump actions/setup-java from 4 to 6
 
 ---
 
