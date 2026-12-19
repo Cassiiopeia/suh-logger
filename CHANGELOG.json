@@ -1,14 +1,37 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-19T07:17:25Z",
-    "currentVersion": "3.0.4",
+    "lastUpdated": "2026-12-19T09:44:30Z",
+    "currentVersion": "3.0.5",
     "projectType": "spring",
-    "totalReleases": 19,
+    "totalReleases": 20,
     "projectTypes": [
       "spring"
     ]
   },
   "releases": [
+    {
+      "version": "3.0.5",
+      "project_type": "spring",
+      "project_types": [
+        "spring"
+      ],
+      "date": "2026-12-19",
+      "pr_number": 107,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **기타**\n  * Bump the spring group across 1 directory with 9 updates\n  * Bump org.slf4j:slf4j-api from 2.0.17 to 2.0.20\n  * Bump ch.qos.logback:logback-classic from 1.5.18 to 1.6.8\n  * Bump org.junit:junit-bom from 5.11.4 to 6.1.3\n  * Bump actions/setup-java from 4 to 6",
+      "parsed_changes": {
+        "기타": {
+          "title": "기타",
+          "items": [
+            "Bump the spring group across 1 directory with 9 updates",
+            "Bump org.slf4j:slf4j-api from 2.0.17 to 2.0.20",
+            "Bump ch.qos.logback:logback-classic from 1.5.18 to 1.6.8",
+            "Bump org.junit:junit-bom from 5.11.4 to 6.1.3",
+            "Bump actions/setup-java from 4 to 6"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "3.0.4",
       "project_type": "spring",
