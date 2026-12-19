@@ -7,6 +7,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Spring 메이저 업그레이드는 호환성 검토 후 직접 올린다 — Dependabot 메이저 PR은 받지 않는다 (#99)
+    ignore:
+      - dependency-name: "org.springframework*"
+        update-types: [ "version-update:semver-major" ]
     groups:
       spring:
         patterns: [ "org.springframework*" ]

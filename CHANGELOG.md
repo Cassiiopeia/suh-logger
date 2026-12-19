@@ -1,7 +1,16 @@
 # Changelog
 
-**현재 버전:** 3.0.3  
-**마지막 업데이트:** 2026-12-18T01:19:46Z  
+**현재 버전:** 3.0.4  
+**마지막 업데이트:** 2026-12-19T07:17:25Z  
+
+---
+
+## [3.0.4] - 2026-12-19
+
+**PR:** #101  
+
+**기타**
+- ignore Spring majors in Dependabot, publish from main only, move to setup-gradle v4
 
 ---
 
