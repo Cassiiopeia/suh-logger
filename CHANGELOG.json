@@ -1,14 +1,33 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-18T01:19:46Z",
-    "currentVersion": "3.0.3",
+    "lastUpdated": "2026-12-19T07:17:25Z",
+    "currentVersion": "3.0.4",
     "projectType": "spring",
-    "totalReleases": 18,
+    "totalReleases": 19,
     "projectTypes": [
       "spring"
     ]
   },
   "releases": [
+    {
+      "version": "3.0.4",
+      "project_type": "spring",
+      "project_types": [
+        "spring"
+      ],
+      "date": "2026-12-19",
+      "pr_number": 101,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **기타**\n  * ignore Spring majors in Dependabot, publish from main only, move to setup-gradle v4",
+      "parsed_changes": {
+        "기타": {
+          "title": "기타",
+          "items": [
+            "ignore Spring majors in Dependabot, publish from main only, move to setup-gradle v4"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "3.0.3",
       "project_type": "spring",
