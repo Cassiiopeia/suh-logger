@@ -43,7 +43,7 @@ Parameters, return values, timing and HTTP responses go to **your own SLF4J/Logb
 
 <!-- 수정하지마세요 자동으로 동기화 됩니다 -->
 <!-- AUTO-VERSION-SECTION: DO NOT EDIT MANUALLY -->
-## Current Version : v3.0.3 (2026-12-18)
+## Current Version : v3.0.4 (2026-12-19)
 
 ```groovy
 repositories {
