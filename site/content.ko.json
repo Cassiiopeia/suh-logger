@@ -1,0 +1,103 @@
+{
+  "lang": "ko",
+  "page": "index.html",
+  "title": "suh-logger: Spring 로그를 읽기 좋게, 민감 정보는 가려서",
+  "description": "어노테이션 하나로 파라미터, 반환값, 실행 시간, HTTP 응답을 남기고 토큰과 비밀번호는 기본으로 가리는 Spring 로깅 라이브러리",
+  "brand": "suh-logger",
+  "mark": "L",
+  "accent": "#0f8a5f", "accent_deep": "#0a6b49", "tint": "#dcf2e6", "ring": "#cdeedd",
+  "repo_url": "https://github.com/Cassiiopeia/suh-logger",
+  "skip": "본문으로 건너뛰기",
+  "nav_label": "페이지 안 이동", "links_label": "다른 페이지",
+  "nav": {"features": "특징", "start": "시작하기", "support": "지원 환경", "faq": "질문"},
+  "other": {"href": "en.html", "lang": "en", "name": "English"},
+  "alternates": [{"lang": "ko", "href": "https://cassiiopeia.github.io/suh-logger/"}, {"lang": "en", "href": "https://cassiiopeia.github.io/suh-logger/en.html"}],
+  "hero": {
+    "tag": "Spring Boot 3·4 로깅 라이브러리",
+    "h1_1": "로그는 읽기 좋게,",
+    "h1_em": "비밀번호는",
+    "h1_3": "가려서",
+    "lead": "<code>@LogMonitor</code> 하나면 파라미터, 반환값, 실행 시간, HTTP 응답이 프로젝트의 로그 설정 그대로 남습니다. 토큰과 비밀번호는 어디에 숨어 있어도 기본으로 <code>****</code>가 됩니다.",
+    "cta": "1분 만에 붙이기", "cta_href": "#start",
+    "second": "무엇이 남는지 보기", "second_href": "#features"
+  },
+  "card": {"title": "AuthService.java", "lines": [
+    "{m}// 메서드 하나, 어노테이션 하나{/m}",
+    "{a}@LogMonitor{/a}",
+    "{a}public{/a} LoginResponse login(LoginRequest req) {",
+    "    {a}return{/a} authService.issue(req);",
+    "}"
+  ]},
+  "output": {"title": "console", "lines": [
+    "POST /api/login {g}-> 200{/g} (12ms) rid=3f9a1c2e",
+    "body={\"username\":\"suh\",",
+    "      \"password\":{y}\"****\"{/y},",
+    "      \"accessToken\":{y}\"****\"{/y}}",
+    "{m}[TIME] AuthService.login : 4 ms{/m}"
+  ]},
+  "quote": "로그에 토큰이 찍힌 걸 운영 중에 발견한 적 있다면, 이제 의존성 하나로 끝냅니다.",
+  "features": {
+    "title": "붙이는 건 한 줄, 남는 건 필요한 만큼",
+    "lead": "설정 없이도 안전한 기본값으로 동작하고, 운영에서 필요한 건 옵션 몇 줄로 켭니다.",
+    "items": [
+      {"h": "어노테이션 하나", "p": "메서드나 클래스에 <code>@LogMonitor</code>만 붙이면 됩니다. 결과만 빼려면 <code>@LogCall(result = false)</code>, 시간만 보려면 <code>@LogTime</code>."},
+      {"h": "기본이 안전", "p": "비밀번호, 토큰, 시크릿, 인증 헤더는 중첩 DTO나 JSON 본문 깊은 곳에 있어도 <code>****</code>로 가려집니다."},
+      {"h": "운영 친화", "p": "요청당 한 줄 로그, 처리 시간, 느린 요청과 5xx는 WARN, <code>/actuator/**</code> 제외, MDC 요청 ID까지 지원합니다."},
+      {"h": "내 로그 설정 그대로", "p": "SLF4J와 Logback 설정을 건드리지 않습니다. 이미 쓰던 출력 형식과 파일 위치에 그대로 남습니다."},
+      {"h": "어디서나", "p": "Spring Boot 3·4, WebFlux, Kotlin, Boot 없는 Spring, 순수 Java까지. 환경마다 CI에서 E2E로 확인합니다."},
+      {"h": "바꿔 끼울 수 있게", "p": "<code>TypeHandler</code>, <code>HttpLogFormatter</code>, <code>JsonCodec</code>을 빈으로 등록하면 타입 처리, 형식, JSON 라이브러리를 바꿀 수 있습니다."}
+    ]
+  },
+  "start": {
+    "title": "1분 만에 붙이기",
+    "lead": "최신 버전은 <a href=\"https://github.com/Cassiiopeia/suh-logger/releases\">Releases</a>에서 확인하세요. 2.x에서 올린다면 <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/migration-3.0.md\">마이그레이션 가이드</a>를 먼저 읽어 주세요.",
+    "steps": [
+      {"h": "의존성을 추가합니다", "p": "<code>x.x.x</code>는 최신 버전으로 바꿔 주세요.", "tabs": [
+        {"label": "Gradle", "code": "implementation 'kr.suhsaechan:suh-logger-spring-boot-starter:x.x.x'"},
+        {"label": "Maven", "code": "<dependency>\n  <groupId>kr.suhsaechan</groupId>\n  <artifactId>suh-logger-spring-boot-starter</artifactId>\n  <version>x.x.x</version>\n</dependency>"}
+      ]},
+      {"h": "로그를 남길 곳에 붙입니다", "p": "클래스에 붙이면 모든 public 메서드가, 메서드에 붙이면 그 메서드만 기록됩니다.", "tabs": [
+        {"label": "Java", "code": "@Service\n@LogMonitor\npublic class OrderService { ... }"}
+      ]},
+      {"h": "운영에서는 한 줄 형식으로", "p": "모든 설정은 선택입니다. 운영 권장값은 이렇습니다.", "tabs": [
+        {"label": "application.yml", "code": "suh-logger:\n  format: line\n  response-body: error-only\n  slow-threshold-ms: 500\n  request-id:\n    enabled: true"}
+      ]}
+    ]
+  },
+  "table": {
+    "id": "support",
+    "title": "지원 환경",
+    "lead": "매 PR마다 Java 17과 21에서 예제 앱을 띄워 확인합니다.",
+    "head": ["환경", "상태"],
+    "rows": [
+      ["Spring Boot 3, Spring MVC", "매 PR 검증", "ok"],
+      ["Spring Boot 4, Spring 7, Jackson 3", "매 PR 검증", "ok"],
+      ["Spring WebFlux", "매 PR 검증", "ok"],
+      ["배치, 워커 (웹 없음)", "매 PR 검증", "ok"],
+      ["Kotlin (<code>suspend</code> 포함)", "매 PR 검증", "ok"],
+      ["Boot 없는 Spring (XML, JavaConfig)", "예제와 문서", "ac"],
+      ["순수 Java (<code>suh-logger-core</code>)", "예제와 문서", "ac"],
+      ["<code>javax</code> 레거시 (Boot 2, Java 8)", "예정", "warn"]
+    ],
+    "note": "예제 앱은 <a href=\"https://github.com/Cassiiopeia/suh-logger/tree/main/examples\">examples</a> 폴더에 있습니다."
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": [
+      {"q": "가리는 필드를 더 넣을 수 있나요?", "a": "<code>suh-logger.masking.mask-fields</code>에 필드 이름을 더하면 기본 목록에 추가됩니다. 이메일, 전화번호, 주소처럼 개인정보 묶음은 <code>presets: [ pii ]</code>로 켭니다."},
+      {"q": "응답 본문이 너무 길게 남아요.", "a": "<code>response-body: error-only</code>로 4xx와 5xx만 본문을 남기고, <code>max-response-body-size</code>로 길이를 자릅니다."},
+      {"q": "Kotlin에서 로그가 안 남아요.", "a": "<code>kotlin-spring</code> 플러그인을 적용해 주세요. 클래스가 final이면 프록시를 걸 수 없고, 기동할 때 경고가 남습니다."},
+      {"q": "2.x 좌표를 그대로 써도 되나요?", "a": "기존 좌표 <code>kr.suhsaechan:suh-logger</code>도 동작합니다. 기본값이 바뀐 부분은 <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/migration-3.0.md\">마이그레이션 가이드</a>에 정리했어요."},
+      {"q": "문서는 어디에 있나요?", "a": "<a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/quick-start.md\">빠른 시작</a>, <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/configuration.md\">설정</a>, <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/masking.md\">마스킹</a>, <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/troubleshooting.md\">문제 해결</a> 문서가 저장소에 있습니다."}
+    ]
+  },
+  "links": [
+    {"label": "소스", "href": "https://github.com/Cassiiopeia/suh-logger"},
+    {"label": "문서", "href": "https://github.com/Cassiiopeia/suh-logger/tree/main/docs/ko"},
+    {"label": "릴리스", "href": "https://github.com/Cassiiopeia/suh-logger/releases"},
+    {"label": "이슈", "href": "https://github.com/Cassiiopeia/suh-logger/issues"}
+  ],
+  "back_top": "맨 위로",
+  "footnote": "MIT License. 만든 사람 @Cassiiopeia.",
+  "choose": "형식 고르기", "copy": "복사", "copied": "복사했어요.", "copy_failed": "복사하지 못했어요. 직접 선택해 주세요."
+}

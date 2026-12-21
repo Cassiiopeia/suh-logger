@@ -1,0 +1,240 @@
+{
+  "lang": "en",
+  "page": "en.html",
+  "title": "suh-logger: readable Spring logs, secrets masked",
+  "description": "A Spring logging library: one annotation records parameters, results, timing and HTTP responses, and masks tokens and passwords by default.",
+  "brand": "suh-logger",
+  "mark": "L",
+  "accent": "#0f8a5f",
+  "accent_deep": "#0a6b49",
+  "tint": "#dcf2e6",
+  "ring": "#cdeedd",
+  "repo_url": "https://github.com/Cassiiopeia/suh-logger",
+  "skip": "Skip to content",
+  "nav_label": "On this page",
+  "links_label": "Other pages",
+  "nav": {
+    "features": "Features",
+    "start": "Get started",
+    "support": "Support",
+    "faq": "FAQ"
+  },
+  "other": {
+    "href": "./",
+    "lang": "ko",
+    "name": "한국어"
+  },
+  "alternates": [
+    {
+      "lang": "ko",
+      "href": "https://cassiiopeia.github.io/suh-logger/"
+    },
+    {
+      "lang": "en",
+      "href": "https://cassiiopeia.github.io/suh-logger/en.html"
+    }
+  ],
+  "hero": {
+    "tag": "Logging library for Spring Boot 3 and 4",
+    "h1_1": "Readable logs,",
+    "h1_em": "secrets",
+    "h1_3": "masked",
+    "lead": "Add <code>@LogMonitor</code> and parameters, results, timing and HTTP responses land in your existing log setup. Tokens and passwords become <code>****</code> by default, wherever they hide.",
+    "cta": "Set it up in a minute",
+    "cta_href": "#start",
+    "second": "See what it logs",
+    "second_href": "#features"
+  },
+  "card": {
+    "title": "AuthService.java",
+    "lines": [
+      "{m}// one method, one annotation{/m}",
+      "{a}@LogMonitor{/a}",
+      "{a}public{/a} LoginResponse login(LoginRequest req) {",
+      "    {a}return{/a} authService.issue(req);",
+      "}"
+    ]
+  },
+  "output": {
+    "title": "console",
+    "lines": [
+      "POST /api/login {g}-> 200{/g} (12ms) rid=3f9a1c2e",
+      "body={\"username\":\"suh\",",
+      "      \"password\":{y}\"****\"{/y},",
+      "      \"accessToken\":{y}\"****\"{/y}}",
+      "{m}[TIME] AuthService.login : 4 ms{/m}"
+    ]
+  },
+  "quote": "Ever found a token in your production logs? One dependency fixes that.",
+  "features": {
+    "title": "One line to add, as much as you need logged",
+    "lead": "Safe defaults with zero config, and a few options for production.",
+    "items": [
+      {
+        "h": "One annotation",
+        "p": "Put <code>@LogMonitor</code> on a method or class. Use <code>@LogCall(result = false)</code> to skip results, or <code>@LogTime</code> for timing only."
+      },
+      {
+        "h": "Safe by default",
+        "p": "Passwords, tokens, secrets and auth headers become <code>****</code>, even deep inside nested DTOs or JSON bodies."
+      },
+      {
+        "h": "Built for production",
+        "p": "One line per request, timing, WARN for slow requests and 5xx, <code>/actuator/**</code> excluded, MDC request IDs."
+      },
+      {
+        "h": "Your log setup, untouched",
+        "p": "It writes through SLF4J and Logback as configured, so your format and files stay the same."
+      },
+      {
+        "h": "Runs everywhere",
+        "p": "Spring Boot 3 and 4, WebFlux, Kotlin, plain Spring and plain Java, each checked end to end in CI."
+      },
+      {
+        "h": "Swappable parts",
+        "p": "Register a <code>TypeHandler</code>, <code>HttpLogFormatter</code> or <code>JsonCodec</code> bean to change type handling, format or JSON library."
+      }
+    ]
+  },
+  "start": {
+    "title": "Set it up in a minute",
+    "lead": "Find the latest version on <a href=\"https://github.com/Cassiiopeia/suh-logger/releases\">Releases</a>. Upgrading from 2.x? Read the <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/en/migration-3.0.md\">migration guide</a> first.",
+    "steps": [
+      {
+        "h": "Add the dependency",
+        "p": "Replace <code>x.x.x</code> with the latest version.",
+        "tabs": [
+          {
+            "label": "Gradle",
+            "code": "implementation 'kr.suhsaechan:suh-logger-spring-boot-starter:x.x.x'"
+          },
+          {
+            "label": "Maven",
+            "code": "<dependency>\n  <groupId>kr.suhsaechan</groupId>\n  <artifactId>suh-logger-spring-boot-starter</artifactId>\n  <version>x.x.x</version>\n</dependency>"
+          }
+        ]
+      },
+      {
+        "h": "Annotate what you want logged",
+        "p": "On a class it covers every public method; on a method, just that one.",
+        "tabs": [
+          {
+            "label": "Java",
+            "code": "@Service\n@LogMonitor\npublic class OrderService { ... }"
+          }
+        ]
+      },
+      {
+        "h": "Use one-line format in production",
+        "p": "Every option is optional. These are the recommended production values.",
+        "tabs": [
+          {
+            "label": "application.yml",
+            "code": "suh-logger:\n  format: line\n  response-body: error-only\n  slow-threshold-ms: 500\n  request-id:\n    enabled: true"
+          }
+        ]
+      }
+    ]
+  },
+  "table": {
+    "id": "support",
+    "title": "Support",
+    "lead": "Example apps boot on Java 17 and 21 on every pull request.",
+    "head": [
+      "Environment",
+      "Status"
+    ],
+    "rows": [
+      [
+        "Spring Boot 3, Spring MVC",
+        "Checked on every PR",
+        "ok"
+      ],
+      [
+        "Spring Boot 4, Spring 7, Jackson 3",
+        "Checked on every PR",
+        "ok"
+      ],
+      [
+        "Spring WebFlux",
+        "Checked on every PR",
+        "ok"
+      ],
+      [
+        "Batch and workers (no web)",
+        "Checked on every PR",
+        "ok"
+      ],
+      [
+        "Kotlin (including <code>suspend</code>)",
+        "Checked on every PR",
+        "ok"
+      ],
+      [
+        "Spring without Boot (XML, JavaConfig)",
+        "Example and docs",
+        "ac"
+      ],
+      [
+        "Plain Java (<code>suh-logger-core</code>)",
+        "Example and docs",
+        "ac"
+      ],
+      [
+        "<code>javax</code> legacy (Boot 2, Java 8)",
+        "Planned",
+        "warn"
+      ]
+    ],
+    "note": "Example apps live in the <a href=\"https://github.com/Cassiiopeia/suh-logger/tree/main/examples\">examples</a> folder."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Can I mask more fields?",
+        "a": "Add names to <code>suh-logger.masking.mask-fields</code> to extend the default list. Turn on personal data groups such as email, phone and address with <code>presets: [ pii ]</code>."
+      },
+      {
+        "q": "Response bodies are too long.",
+        "a": "Set <code>response-body: error-only</code> to keep bodies only for 4xx and 5xx, and cap them with <code>max-response-body-size</code>."
+      },
+      {
+        "q": "Nothing is logged in Kotlin.",
+        "a": "Apply the <code>kotlin-spring</code> plugin. Final classes cannot be proxied, and a warning is logged at startup."
+      },
+      {
+        "q": "Can I keep the 2.x coordinates?",
+        "a": "<code>kr.suhsaechan:suh-logger</code> still works. Changed defaults are listed in the <a href=\"https://github.com/Cassiiopeia/suh-logger/blob/main/docs/en/migration-3.0.md\">migration guide</a>."
+      },
+      {
+        "q": "Where are the docs?",
+        "a": "The repository has <a href=\"https://github.com/Cassiiopeia/suh-logger/tree/main/docs/en\">English docs</a> on configuration, masking, extending and migration."
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "Source",
+      "href": "https://github.com/Cassiiopeia/suh-logger"
+    },
+    {
+      "label": "Docs",
+      "href": "https://github.com/Cassiiopeia/suh-logger/tree/main/docs/en"
+    },
+    {
+      "label": "Releases",
+      "href": "https://github.com/Cassiiopeia/suh-logger/releases"
+    },
+    {
+      "label": "Issues",
+      "href": "https://github.com/Cassiiopeia/suh-logger/issues"
+    }
+  ],
+  "back_top": "Back to top",
+  "footnote": "MIT License. Made by @Cassiiopeia.",
+  "choose": "Pick a format",
+  "copy": "Copy",
+  "copied": "Copied.",
+  "copy_failed": "Could not copy. Please select it yourself."
+}
