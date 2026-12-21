@@ -10,7 +10,7 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3%20%7C%204-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
 
-**English** · [한국어](README.ko.md) · [Docs](docs/README.md) · [Examples](examples)
+**English** · [한국어](README.ko.md) · [Website](https://cassiiopeia.github.io/suh-logger/en.html) · [Docs](docs/README.md) · [Examples](examples)
 
 </div>
 
