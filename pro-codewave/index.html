@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProCodeWave: review a git diff before you commit</title>
+<meta name="description" content="Reads your git diff and finds risky patterns, missed sibling changes and SQL to Java to UI impact paths before you commit. CLI, GitHub Action and agent skill. No server, no API key.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ProCodeWave: review a git diff before you commit">
+<meta property="og:description" content="Reads your git diff and finds risky patterns, missed sibling changes and SQL to Java to UI impact paths before you commit. CLI, GitHub Action and agent skill. No server, no API key.">
+<meta property="og:image" content="https://cassiiopeia.github.io/pro-codewave/assets/hero.en.png">
+<link rel="alternate" hreflang="en" href="https://cassiiopeia.github.io/pro-codewave/"><link rel="alternate" hreflang="ko" href="https://cassiiopeia.github.io/pro-codewave/ko.html">
+<link rel="icon" href="img/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="img/manrope-latin.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent:#0b7285;--accent-deep:#085866;--tint:#d8eff2;--ring:#c2e6eb}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">ProCodeWave</a>
+  <nav aria-label="On this page"><a href="#features">Features</a><a href="#start">Get started</a><a href="#languages">Languages</a><a href="#faq">FAQ</a><a href="https://github.com/Cassiiopeia/pro-codewave#readme">Docs <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Other pages"><a href="ko.html" hreflang="ko" lang="ko">한국어</a><a class="pill" href="https://github.com/Cassiiopeia/pro-codewave">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <p class="tag">CLI · GitHub Action · Agent skill</p>
+      <h1>See how far<br><em>one line<svg viewBox="0 0 253 24" aria-hidden="true"><path d="M4 17Q128 -3 248 10Q173 9 123 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg></em> spreads, before you commit</h1>
+      <p class="lead">ProCodeWave reads your git diff and finds risky patterns, missed sibling changes and SQL → Java → UI impact paths. No server, no API key. Deepest on Java, Spring, MyBatis and JSP.</p>
+      <div class="actions"><a class="pill" href="#start">Get started <span aria-hidden="true">↗</span></a><a href="https://github.com/Cassiiopeia/pro-codewave#readme">Read the docs <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="stage"><div class="tape"></div><figure class="win paper"><figcaption><i></i><i></i><i></i><span>OrderMapper.xml</span></figcaption><pre><code><span class="mu">&lt;!-- one changed line --&gt;</span>
+&lt;select id="selectOrders" resultType="Order"&gt;
+  SELECT ID, AMOUNT FROM TB_ORDER
+<span class="bad">- ORDER BY ID</span>
+<span class="ok">+ ORDER BY ${sort}</span>
+&lt;/select&gt;</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>pro-codewave review --working</span></figcaption><pre><code>ProCodeWave  <span class="warn">Check before merging: 1 finding</span>
+<span class="mu">High 1 · 1 file · working tree · java-web</span>
+ 
+  1. <span class="bad">High</span>  Unbound substitution ${sort} in SQL XML
+       OrderMapper.xml:5
+       <span class="mu">│</span> ORDER BY ${sort}
+       <span class="mu">java-web.sql-injection-hint</span></code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
+  </section>
+  
+  <section id="features" class="wrap">
+    <div class="intro"><h2>One diff in, the risky parts out</h2><p class="lead">It looks only at what you changed, so you see a short list instead of a full audit. Heuristics, not a replacement for a human review.</p></div>
+    <div class="cards"><article class="card"><b aria-hidden="true">01</b><h3>Risk patterns</h3><p>SQL injection, XSS, leaked secrets, shell execution, disabled TLS verification and missing null guards.</p></article><article class="card"><b aria-hidden="true">02</b><h3>Impact paths</h3><p>Follows a changed SQL statement or method to the DAO, the controller and the screen (Java web).</p></article><article class="card"><b aria-hidden="true">03</b><h3>Sibling checks</h3><p>Flags a change that sibling handlers or files were expected to get too, reported as low severity.</p></article><article class="card"><b aria-hidden="true">04</b><h3>Where you work</h3><p>CLI, pre-push hook, GitHub Action and agent skill for Claude Code, Codex, Cursor and others.</p></article><article class="card"><b aria-hidden="true">05</b><h3>Your tools too</h3><p>Runs ruff, bandit, eslint, gosec, clippy, semgrep or your own command when they are installed.</p></article><article class="card"><b aria-hidden="true">06</b><h3>Any output</h3><p>Terminal, Markdown, JSON, SARIF, PR comment, inline review or an issue. Options change with <code>config set</code>, no file editing.</p></article></div>
+  </section>
+  <section id="start">
+    <div class="wrap chapter">
+      <div><h2>Try it in one command</h2><p class="lead">Run it inside the git repository you want to check. Nothing to install first (Node.js 18+, Python 3.9+). Release notes are on <a href="https://github.com/Cassiiopeia/pro-codewave/releases">Releases</a>.</p></div>
+      <ol><li><h3>Check your changes</h3><p><code>review --working</code> checks what you have not committed yet. <code>review</code> checks the branch before a PR.</p><div class="switch" role="group" aria-label="Pick one"><label><input type="radio" name="tab0" value="0" checked><span>npx</span></label><label><input type="radio" name="tab0" value="1"><span>npm</span></label><label><input type="radio" name="tab0" value="2"><span>Agent skill</span></label></div><div class="command"><code data-tab="0">npx github:Cassiiopeia/pro-codewave review --working</code><code data-tab="1">npm install -g pro-codewave
+pro-codewave review --working</code><code data-tab="2">npx skills add Cassiiopeia/pro-codewave
+# then ask: &quot;review before I commit&quot;</code><button type="button" hidden>Copy</button></div><small role="status"></small></li><li><h3>Check on every push or PR</h3><p>A pre-push hook stops on high findings. The GitHub Action comments on team PRs.</p><div class="switch" role="group" aria-label="Pick one"><label><input type="radio" name="tab1" value="0" checked><span>Hook</span></label><label><input type="radio" name="tab1" value="1"><span>GitHub Action</span></label></div><div class="command"><code data-tab="0">pro-codewave hook install --fail-on high</code><code data-tab="1">- uses: actions/checkout@v7
+  with: { fetch-depth: 0 }
+- uses: Cassiiopeia/pro-codewave@v1
+  with:
+    mode: comment</code><button type="button" hidden>Copy</button></div><small role="status"></small></li><li><h3>Change options with commands</h3><p>Every option is listed in <a href="https://github.com/Cassiiopeia/pro-codewave/blob/main/config.example.yml">config.example.yml</a>.</p><div class="command"><code data-tab="0">pro-codewave config keys
+pro-codewave config set fail_on high
+pro-codewave config set lang ko --global</code><button type="button" hidden>Copy</button></div><small role="status"></small></li></ol>
+    </div>
+  </section>
+  <section id="languages" class="wrap chapter"><div><h2>Language support</h2><p class="lead">A change that mixes languages runs every matching analyzer.</p></div><div><table><thead><tr><th scope="col">Target</th><th scope="col">Level</th></tr></thead><tbody><tr><th scope="row">Java · Spring · MyBatis · JSP</th><td><span class="ok">Risk patterns and impact tracing</span></td></tr><tr><th scope="row">Python · JS/TS · Go · Rust</th><td><span class="ac">Secrets, risky APIs and installed linters</span></td></tr><tr><th scope="row">Kotlin · C/C++ · C# · Dart · PHP · Ruby · Swift · Shell and others</th><td><span class="warn">Secrets and common risk patterns</span></td></tr></tbody></table><p class="reads">Java web analysis is picked for Java files, MyBatis or iBatis mapper XML, or repositories with <code>pom.xml</code> or a Gradle build file.</p></div></section>
+  <section class="wrap chapter" id="faq">
+    <h2>Frequently asked</h2>
+    <div><details><summary>Do I need a server or an API key?</summary><p>No. The review runs locally. LLM review is optional and can use an API key, a logged-in Claude Code or a logged-in Codex.</p></details><details><summary>How accurate is it?</summary><p>These are heuristics, so expect false positives and misses. The scan of 4 public projects and the speed numbers are in the <a href="https://github.com/Cassiiopeia/pro-codewave#accuracy">README</a>. Add a <code>pro-codewave:ignore</code> comment to skip an intended line.</p></details><details><summary>Can I get the output in Korean?</summary><p>Yes. Run <code>pro-codewave config set lang ko --global</code>, or pass <code>--lang ko</code> for one command.</p></details><details><summary>Can a repository I review run its own commands?</summary><p>No. Analyzer commands and most LLM settings in its <code>.pro-codewave.yml</code> are ignored with a warning unless you pass <code>--trust-repo-config</code>. See <a href="https://github.com/Cassiiopeia/pro-codewave#untrusted-repositories">Untrusted repositories</a>.</p></details><details><summary>Where is the full documentation?</summary><p>The <a href="https://github.com/Cassiiopeia/pro-codewave#readme">README</a> covers install, settings, the GitHub Action and environment variables. Changes are in the <a href="https://github.com/Cassiiopeia/pro-codewave/blob/main/CHANGELOG.md">CHANGELOG</a>.</p></details></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">ProCodeWave</a>
+    <a href="https://github.com/Cassiiopeia/pro-codewave">Source</a><a href="https://github.com/Cassiiopeia/pro-codewave#readme">Docs</a><a href="https://github.com/Cassiiopeia/pro-codewave/releases">Releases</a><a href="https://github.com/Cassiiopeia/pro-codewave/issues">Issues</a>
+    <a href="#top">Back to top ↑</a>
+    <small>MIT License. Made by @Cassiiopeia.</small>
+  </div>
+</footer>
+<script>
+  // 고른 탭의 명령만 보이고, 복사도 보이는 그 명령만 한다.
+  for (const step of document.querySelectorAll('#start li')) {
+    const button = step.querySelector('.command button');
+    if (!button) continue;
+    const status = step.querySelector('[role=status]');
+    const visible = () => {
+      const picked = step.querySelector('input:checked');
+      return step.querySelector(`code[data-tab="${picked ? picked.value : 0}"]`);
+    };
+    const show = () => step.querySelectorAll('code').forEach(code => code.hidden = code !== visible());
+    show();
+    step.addEventListener('change', () => { show(); status.textContent = ''; });
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(visible().innerText); status.textContent = "Copied."; }
+      catch { status.textContent = "Could not copy. Please select it yourself."; }
+    });
+  }
+  // 글은 숨기지 않고, 카드가 처음 보일 때만 살짝 내려앉는다.
+  if ('IntersectionObserver' in window) {
+    const land = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('land'); land.unobserve(entry.target); }
+    }, {threshold: 0.25});
+    document.querySelectorAll('.quote, .card').forEach(item => land.observe(item));
+  }
+</script>
+</body>
+</html>
