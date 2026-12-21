@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>suh-logger: readable Spring logs, secrets masked</title>
+<meta name="description" content="A Spring logging library: one annotation records parameters, results, timing and HTTP responses, and masks tokens and passwords by default.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="suh-logger: readable Spring logs, secrets masked">
+<meta property="og:description" content="A Spring logging library: one annotation records parameters, results, timing and HTTP responses, and masks tokens and passwords by default.">
+<link rel="alternate" hreflang="ko" href="https://cassiiopeia.github.io/suh-logger/"><link rel="alternate" hreflang="en" href="https://cassiiopeia.github.io/suh-logger/en.html">
+<link rel="icon" href="img/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="img/manrope-latin.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent:#0f8a5f;--accent-deep:#0a6b49;--tint:#dcf2e6;--ring:#cdeedd}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">suh-logger</a>
+  <nav aria-label="On this page"><a href="#features">Features</a><a href="#start">Get started</a><a href="#support">Support</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Other pages"><a href="./" hreflang="ko" lang="ko">한국어</a><a class="pill" href="https://github.com/Cassiiopeia/suh-logger">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <p class="tag">Logging library for Spring Boot 3 and 4</p>
+      <h1>Readable logs,<br><em>secrets<svg viewBox="0 0 253 24" aria-hidden="true"><path d="M4 17Q128 -3 248 10Q173 9 123 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg></em> masked</h1>
+      <p class="lead">Add <code>@LogMonitor</code> and parameters, results, timing and HTTP responses land in your existing log setup. Tokens and passwords become <code>****</code> by default, wherever they hide.</p>
+      <div class="actions"><a class="pill" href="#start">Set it up in a minute <span aria-hidden="true">↗</span></a><a href="#features">See what it logs <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="stage"><div class="tape"></div><figure class="win paper"><figcaption><i></i><i></i><i></i><span>AuthService.java</span></figcaption><pre><code><span class="mu">// one method, one annotation</span>
+<span class="ac">@LogMonitor</span>
+<span class="ac">public</span> LoginResponse login(LoginRequest req) {
+    <span class="ac">return</span> authService.issue(req);
+}</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>console</span></figcaption><pre><code>POST /api/login <span class="ok">-&gt; 200</span> (12ms) rid=3f9a1c2e
+body={"username":"suh",
+      "password":<span class="warn">"****"</span>,
+      "accessToken":<span class="warn">"****"</span>}
+<span class="mu">[TIME] AuthService.login : 4 ms</span></code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="say"><div class="wrap quote"><span class="badge" aria-hidden="true">L</span><blockquote>Ever found a token in your production logs? One dependency fixes that.</blockquote></div></section>
+  <section id="features" class="wrap">
+    <div class="intro"><h2>One line to add, as much as you need logged</h2><p class="lead">Safe defaults with zero config, and a few options for production.</p></div>
+    <div class="cards"><article class="card"><b aria-hidden="true">01</b><h3>One annotation</h3><p>Put <code>@LogMonitor</code> on a method or class. Use <code>@LogCall(result = false)</code> to skip results, or <code>@LogTime</code> for timing only.</p></article><article class="card"><b aria-hidden="true">02</b><h3>Safe by default</h3><p>Passwords, tokens, secrets and auth headers become <code>****</code>, even deep inside nested DTOs or JSON bodies.</p></article><article class="card"><b aria-hidden="true">03</b><h3>Built for production</h3><p>One line per request, timing, WARN for slow requests and 5xx, <code>/actuator/**</code> excluded, MDC request IDs.</p></article><article class="card"><b aria-hidden="true">04</b><h3>Your log setup, untouched</h3><p>It writes through SLF4J and Logback as configured, so your format and files stay the same.</p></article><article class="card"><b aria-hidden="true">05</b><h3>Runs everywhere</h3><p>Spring Boot 3 and 4, WebFlux, Kotlin, plain Spring and plain Java, each checked end to end in CI.</p></article><article class="card"><b aria-hidden="true">06</b><h3>Swappable parts</h3><p>Register a <code>TypeHandler</code>, <code>HttpLogFormatter</code> or <code>JsonCodec</code> bean to change type handling, format or JSON library.</p></article></div>
+  </section>
+  <section id="start">
+    <div class="wrap chapter">
+      <div><h2>Set it up in a minute</h2><p class="lead">Find the latest version on <a href="https://github.com/Cassiiopeia/suh-logger/releases">Releases</a>. Upgrading from 2.x? Read the <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/en/migration-3.0.md">migration guide</a> first.</p></div>
+      <ol><li><h3>Add the dependency</h3><p>Replace <code>x.x.x</code> with the latest version.</p><div class="switch" role="group" aria-label="Pick a format"><label><input type="radio" name="tab0" value="0" checked><span>Gradle</span></label><label><input type="radio" name="tab0" value="1"><span>Maven</span></label></div><div class="command"><code data-tab="0">implementation &#x27;kr.suhsaechan:suh-logger-spring-boot-starter:x.x.x&#x27;</code><code data-tab="1">&lt;dependency&gt;
+  &lt;groupId&gt;kr.suhsaechan&lt;/groupId&gt;
+  &lt;artifactId&gt;suh-logger-spring-boot-starter&lt;/artifactId&gt;
+  &lt;version&gt;x.x.x&lt;/version&gt;
+&lt;/dependency&gt;</code><button type="button" hidden>Copy</button></div><small role="status"></small></li><li><h3>Annotate what you want logged</h3><p>On a class it covers every public method; on a method, just that one.</p><div class="command"><code data-tab="0">@Service
+@LogMonitor
+public class OrderService { ... }</code><button type="button" hidden>Copy</button></div><small role="status"></small></li><li><h3>Use one-line format in production</h3><p>Every option is optional. These are the recommended production values.</p><div class="command"><code data-tab="0">suh-logger:
+  format: line
+  response-body: error-only
+  slow-threshold-ms: 500
+  request-id:
+    enabled: true</code><button type="button" hidden>Copy</button></div><small role="status"></small></li></ol>
+    </div>
+  </section>
+  <section id="support" class="wrap chapter"><div><h2>Support</h2><p class="lead">Example apps boot on Java 17 and 21 on every pull request.</p></div><div><table><thead><tr><th scope="col">Environment</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Spring Boot 3, Spring MVC</th><td><span class="ok">Checked on every PR</span></td></tr><tr><th scope="row">Spring Boot 4, Spring 7, Jackson 3</th><td><span class="ok">Checked on every PR</span></td></tr><tr><th scope="row">Spring WebFlux</th><td><span class="ok">Checked on every PR</span></td></tr><tr><th scope="row">Batch and workers (no web)</th><td><span class="ok">Checked on every PR</span></td></tr><tr><th scope="row">Kotlin (including <code>suspend</code>)</th><td><span class="ok">Checked on every PR</span></td></tr><tr><th scope="row">Spring without Boot (XML, JavaConfig)</th><td><span class="ac">Example and docs</span></td></tr><tr><th scope="row">Plain Java (<code>suh-logger-core</code>)</th><td><span class="ac">Example and docs</span></td></tr><tr><th scope="row"><code>javax</code> legacy (Boot 2, Java 8)</th><td><span class="warn">Planned</span></td></tr></tbody></table><p class="reads">Example apps live in the <a href="https://github.com/Cassiiopeia/suh-logger/tree/main/examples">examples</a> folder.</p></div></section>
+  <section class="wrap chapter" id="faq">
+    <h2>Questions</h2>
+    <div><details><summary>Can I mask more fields?</summary><p>Add names to <code>suh-logger.masking.mask-fields</code> to extend the default list. Turn on personal data groups such as email, phone and address with <code>presets: [ pii ]</code>.</p></details><details><summary>Response bodies are too long.</summary><p>Set <code>response-body: error-only</code> to keep bodies only for 4xx and 5xx, and cap them with <code>max-response-body-size</code>.</p></details><details><summary>Nothing is logged in Kotlin.</summary><p>Apply the <code>kotlin-spring</code> plugin. Final classes cannot be proxied, and a warning is logged at startup.</p></details><details><summary>Can I keep the 2.x coordinates?</summary><p><code>kr.suhsaechan:suh-logger</code> still works. Changed defaults are listed in the <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/en/migration-3.0.md">migration guide</a>.</p></details><details><summary>Where are the docs?</summary><p>The repository has <a href="https://github.com/Cassiiopeia/suh-logger/tree/main/docs/en">English docs</a> on configuration, masking, extending and migration.</p></details></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">suh-logger</a>
+    <a href="https://github.com/Cassiiopeia/suh-logger">Source</a><a href="https://github.com/Cassiiopeia/suh-logger/tree/main/docs/en">Docs</a><a href="https://github.com/Cassiiopeia/suh-logger/releases">Releases</a><a href="https://github.com/Cassiiopeia/suh-logger/issues">Issues</a>
+    <a href="#top">Back to top ↑</a>
+    <small>MIT License. Made by @Cassiiopeia.</small>
+  </div>
+</footer>
+<script>
+  // 고른 탭의 명령만 보이고, 복사도 보이는 그 명령만 한다.
+  for (const step of document.querySelectorAll('#start li')) {
+    const button = step.querySelector('.command button');
+    if (!button) continue;
+    const status = step.querySelector('[role=status]');
+    const visible = () => {
+      const picked = step.querySelector('input:checked');
+      return step.querySelector(`code[data-tab="${picked ? picked.value : 0}"]`);
+    };
+    const show = () => step.querySelectorAll('code').forEach(code => code.hidden = code !== visible());
+    show();
+    step.addEventListener('change', () => { show(); status.textContent = ''; });
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(visible().innerText); status.textContent = "Copied."; }
+      catch { status.textContent = "Could not copy. Please select it yourself."; }
+    });
+  }
+  // 글은 숨기지 않고, 카드가 처음 보일 때만 살짝 내려앉는다.
+  if ('IntersectionObserver' in window) {
+    const land = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('land'); land.unobserve(entry.target); }
+    }, {threshold: 0.25});
+    document.querySelectorAll('.quote, .card').forEach(item => land.observe(item));
+  }
+</script>
+</body>
+</html>
