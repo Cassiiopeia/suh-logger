@@ -1,0 +1,1 @@
+const s="/gbrain-dock/images/first-run.gif",i="/gbrain-dock/images/harnesses.png",n="/gbrain-dock/images/onboarding.png",o="/gbrain-dock/images/folders.png",a="/gbrain-dock/images/settings.png";export{s as _,i as a,n as b,o as c,a as d};
