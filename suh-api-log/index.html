@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUH API Log: API 변경 이력을 어노테이션 한 줄로 Swagger UI에</title>
+<meta name="description" content="컨트롤러 메서드에 @ApiLog를 붙이면 Swagger UI의 API 설명에 변경 이력 표가 생기고, 이슈 번호만 적으면 GitHub 이슈 제목과 링크까지 붙는 Spring Boot 라이브러리">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SUH API Log: API 변경 이력을 어노테이션 한 줄로 Swagger UI에">
+<meta property="og:description" content="컨트롤러 메서드에 @ApiLog를 붙이면 Swagger UI의 API 설명에 변경 이력 표가 생기고, 이슈 번호만 적으면 GitHub 이슈 제목과 링크까지 붙는 Spring Boot 라이브러리">
+
+<link rel="icon" href="img/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="img/manrope-latin.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent:#b3530b;--accent-deep:#8f4209;--tint:#fbe8d6;--ring:#f6d8bd}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">SUH API Log</a>
+  <nav aria-label="페이지 안 이동"><a href="#features">특징</a><a href="#start">시작하기</a><a href="#fit">맞는 경우</a><a href="#faq">질문</a><a href="intro/">문서 <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="다른 페이지"><a class="pill" href="https://github.com/Cassiiopeia/suh-api-log">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <p class="tag">Spring Boot 3·4 API 변경 이력 라이브러리</p>
+      <h1>API가 언제 왜 바뀌었는지,<br><em>Swagger에서<svg viewBox="0 0 253 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17Q128 -3 248 10Q173 9 123 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg></em> 바로</h1>
+      <p class="lead">컨트롤러 메서드에 <code>@ApiLog</code>를 붙이면 Swagger UI의 해당 API 설명에 변경 이력 표가 자동으로 생깁니다. 이슈 번호만 적으면 GitHub에서 이슈 제목을 가져와 링크와 함께 보여 줍니다. DB는 필요 없습니다.</p>
+      <div class="actions"><a class="pill" href="#start">1분 만에 붙이기 <span aria-hidden="true">↓</span></a><a href="intro/">문서 보기 <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="stage"><div class="tape"></div><figure class="win paper"><figcaption><i></i><i></i><i></i><span>UserController.java</span></figcaption><pre><code><span class="mu">// 코드 위에 변경 이력을 적는다</span>
+<span class="ac">@ApiLog</span>(date = "2026-07-31", author = "서새찬",
+  issueNumber = 17, description = "응답 필드 정리")
+<span class="ac">@ApiLog</span>(date = "2025-05-28", author = "서새찬",
+  issueNumber = 1, description = "최초 구현")
+@GetMapping("/api/users")
+<span class="ac">public</span> List&lt;User&gt; getUsers() { ... }</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>Swagger UI</span></figcaption><pre><code><span class="ok">GET</span> /api/users
+<span class="mu">API 변경 이력:</span>
+2026-07-31  <span class="warn">#17</span>  응답 필드 정리
+2025-05-28  <span class="warn">#1</span>   최초 구현</code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="say"><div class="wrap quote"><span class="badge" aria-hidden="true">A</span><blockquote>"이 API 언제 왜 바뀌었지?" 프론트엔드와 QA 팀원이 Swagger에서 바로 확인합니다.</blockquote></div></section>
+  <section id="features" class="wrap">
+    <div class="intro"><h2>코드가 곧 문서</h2><p class="lead">변경 이력을 별도 문서에 손으로 적지 않습니다. 코드 위 어노테이션이 Swagger UI의 표가 됩니다.</p></div>
+    <div class="cards"><article class="card"><b aria-hidden="true">01</b><h3>어노테이션 한 줄</h3><p>날짜, 작성자, 이슈 번호, 설명을 <code>@ApiLog</code>에 적습니다. <code>@Repeatable</code>이라 여러 번 붙여 이력을 쌓습니다.</p></article><article class="card"><b aria-hidden="true">02</b><h3>GitHub 이슈 자동 연동</h3><p>이슈 번호만 적으면 GitHub에서 제목을 가져와 링크와 함께 보여 줍니다. 결과는 로컬 JSON에 캐시해 네트워크 호출을 줄입니다.</p></article><article class="card"><b aria-hidden="true">03</b><h3>Swagger UI 통합</h3><p>springdoc-openapi를 자동으로 감지해 API 설명에 변경 이력 표를 만듭니다. Spring Boot 자동 설정이라 <code>@Enable...</code> 같은 설정이 없습니다.</p></article><article class="card"><b aria-hidden="true">04</b><h3>부팅을 막지 않음</h3><p>기본값 <code>startup-mode: async</code>는 이슈 조회를 백그라운드로 돌립니다. 다음 부팅부터는 새 이슈 번호만 조회합니다.</p></article><article class="card"><b aria-hidden="true">05</b><h3>아무것도 강제하지 않음</h3><p>로깅, Spring, springdoc 모두 <code>compileOnly</code>입니다. 상위 프로젝트의 SLF4J, Log4j2 설정을 그대로 따릅니다.</p></article><article class="card"><b aria-hidden="true">06</b><h3>모든 것이 교체 가능</h3><p><code>IssueFetcher</code>, <code>IssueRepository</code>, <code>ChangelogRenderer</code>, <code>TitleNormalizer</code>. 빈 하나만 등록하면 동작이 바뀝니다.</p></article></div>
+  </section>
+  <section id="start">
+    <div class="wrap chapter">
+      <div><h2>1분 만에 붙이기</h2><p class="lead">최신 버전은 <a href="https://github.com/Cassiiopeia/suh-api-log/releases">Releases</a>와 <a href="https://jitpack.io/#Cassiiopeia/suh-api-log">JitPack</a>에서 확인하세요. 2.x에서 올린다면 <a href="migration-3.0/">3.0.0 마이그레이션</a>을 먼저 읽어 주세요.</p></div>
+      <ol><li><h3>의존성을 추가합니다</h3><p>JitPack은 GitHub 태그로 바로 받습니다. <code>vx.x.x</code>는 최신 버전으로 바꿔 주세요. Swagger UI 통합을 쓰면 springdoc을 직접 선언합니다 (Boot 3은 2.x, Boot 4는 3.x).</p><div class="switch" role="group" aria-label="형식 고르기"><label><input type="radio" name="tab0" value="0" checked><span>Gradle</span></label><label><input type="radio" name="tab0" value="1"><span>Maven</span></label></div><div class="command"><code data-tab="0">repositories {
+    mavenCentral()
+    maven { url &#x27;https://jitpack.io&#x27; }
+}
+
+dependencies {
+    implementation &#x27;com.github.Cassiiopeia:suh-api-log:vx.x.x&#x27;
+    implementation &#x27;org.springdoc:springdoc-openapi-starter-webmvc-ui:2.9.1&#x27;
+}</code><code data-tab="1">&lt;repositories&gt;
+  &lt;repository&gt;
+    &lt;id&gt;jitpack.io&lt;/id&gt;
+    &lt;url&gt;https://jitpack.io&lt;/url&gt;
+  &lt;/repository&gt;
+&lt;/repositories&gt;
+
+&lt;dependency&gt;
+  &lt;groupId&gt;com.github.Cassiiopeia&lt;/groupId&gt;
+  &lt;artifactId&gt;suh-api-log&lt;/artifactId&gt;
+  &lt;version&gt;vx.x.x&lt;/version&gt;
+&lt;/dependency&gt;</code><button type="button" hidden>복사</button></div><small role="status"></small></li><li><h3>이슈 연동을 켭니다 (선택)</h3><p>이슈 URL 앞부분만 넣습니다. 넣지 않아도 변경 이력 표는 나오고, 이슈 칸만 비어 있습니다.</p><div class="command"><code data-tab="0">suhapilog:
+  github:
+    base-url: &quot;https://github.com/{owner}/{repo}/issues/&quot;</code><button type="button" hidden>복사</button></div><small role="status"></small></li><li><h3>어노테이션을 붙입니다</h3><p>앱을 띄우고 <code>/swagger-ui/index.html</code>에서 해당 API를 펼치면 변경 이력 표가 보입니다.</p><div class="command"><code data-tab="0">@ApiLog(date = &quot;2026-07-31&quot;, author = &quot;서새찬&quot;, issueNumber = 17, description = &quot;응답 필드 정리&quot;)
+@GetMapping(&quot;/api/users&quot;)
+public List&lt;User&gt; getUsers() { ... }</code><button type="button" hidden>복사</button></div><small role="status"></small></li></ol>
+    </div>
+  </section>
+  <section id="fit" class="wrap chapter"><div><h2>이럴 때 맞습니다</h2><p class="lead">Java 17 이상, Spring Boot 3.x 또는 4.x에서 씁니다. 두 버전 모두 같은 예제 앱을 CI에서 실제로 띄워 확인합니다.</p></div><div><table><thead><tr><th scope="col">경우</th><th scope="col">맞는지</th></tr></thead><tbody><tr><th scope="row">Spring Boot 3.x, 4.x와 springdoc으로 Swagger UI를 쓴다</th><td><span class="ok">맞습니다</span></td></tr><tr><th scope="row">변경 이력을 GitHub 이슈와 연결해 관리한다</th><td><span class="ok">맞습니다</span></td></tr><tr><th scope="row">비공개 레포 이슈 제목</th><td><span class="ac"><code>IssueFetcher</code> 직접 구현</span></td></tr><tr><th scope="row">WebFlux 전용 springdoc</th><td><span class="warn">WebMVC 기준으로만 검증</span></td></tr><tr><th scope="row">API 버전별 스펙 비교(diff)</th><td><span class="bad">맞지 않습니다</span></td></tr><tr><th scope="row">Spring Boot 2.x, Java 8~16</th><td><span class="bad">지원하지 않습니다</span></td></tr></tbody></table><p class="reads">자세한 내용은 <a href="intro/">소개 문서</a>에 있습니다. 예제 앱은 <a href="https://github.com/Cassiiopeia/suh-api-log/tree/main/examples">examples</a> 폴더에 있습니다.</p></div></section>
+  <section class="wrap chapter" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <div><details><summary>기존 로깅 설정에 영향을 주나요?</summary><p>주지 않습니다. 로깅 구현체를 끌고 오지 않고, 상위 프로젝트의 SLF4J, Log4j2 설정을 그대로 따릅니다. 이 라이브러리 로그만 조정하려면 <a href="logging/">로깅</a> 문서를 보세요.</p></details><details><summary>GitHub 없이도 쓸 수 있나요?</summary><p>네. <code>issueNumber</code>를 생략하면 이슈 칸 없이 변경 이력만 표시됩니다. <code>base-url</code>을 넣지 않으면 이슈 조회 자체를 하지 않습니다.</p></details><details><summary>GitLab이나 Jira를 쓰는데요?</summary><p><code>IssueFetcher</code>를 구현하면 됩니다. <code>base-url</code>에는 그 트래커의 이슈 URL 앞부분을 넣으세요. 방법은 <a href="extending/">확장하기</a>에 있습니다.</p></details><details><summary>Swagger 화면에 표가 안 보여요.</summary><p>springdoc을 의존성으로 직접 선언했는지(3.0.0부터 필수), 메서드가 <code>@RestController</code> 빈에 있는지 확인하세요. 나머지는 <a href="faq/">FAQ 문서</a>에 있습니다.</p></details><details><summary>캐시 파일은 커밋해야 하나요?</summary><p>커밋하지 않아도 됩니다. 지우면 다음 부팅 때 다시 조회합니다. 보통 <code>.gitignore</code>에 <code>github-issues/</code>를 넣습니다.</p></details></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">SUH API Log</a>
+    <a href="intro/">문서</a><a href="https://github.com/Cassiiopeia/suh-api-log">소스</a><a href="https://github.com/Cassiiopeia/suh-api-log/releases">릴리스</a><a href="https://github.com/Cassiiopeia/suh-api-log/issues">이슈</a>
+    <a href="#top">맨 위로 ↑</a>
+    <small>MIT License. 만든 사람 @Cassiiopeia.</small>
+  </div>
+</footer>
+<script>
+  // 고른 탭의 명령만 보이고, 복사도 보이는 그 명령만 한다.
+  for (const step of document.querySelectorAll('#start li')) {
+    const button = step.querySelector('.command button');
+    if (!button) continue;
+    const status = step.querySelector('[role=status]');
+    const visible = () => {
+      const picked = step.querySelector('input:checked');
+      return step.querySelector(`code[data-tab="${picked ? picked.value : 0}"]`);
+    };
+    const show = () => step.querySelectorAll('.command code').forEach(code => code.hidden = code !== visible());
+    show();
+    step.addEventListener('change', () => { show(); status.textContent = ''; });
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(visible().innerText); status.textContent = "복사했어요."; }
+      catch { status.textContent = "복사하지 못했어요. 직접 선택해 주세요."; }
+    });
+  }
+  // 글은 숨기지 않고, 카드가 처음 보일 때만 살짝 내려앉는다.
+  if ('IntersectionObserver' in window) {
+    const land = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('land'); land.unobserve(entry.target); }
+    }, {threshold: 0.25});
+    document.querySelectorAll('.quote, .card').forEach(item => land.observe(item));
+  }
+</script>
+</body>
+</html>
