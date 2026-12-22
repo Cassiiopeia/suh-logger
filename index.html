@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>suh-logger: Spring 로그를 읽기 좋게, 민감 정보는 가려서</title>
+<meta name="description" content="어노테이션 하나로 파라미터, 반환값, 실행 시간, HTTP 응답을 남기고 토큰과 비밀번호는 기본으로 가리는 Spring 로깅 라이브러리">
+<meta property="og:type" content="website">
+<meta property="og:title" content="suh-logger: Spring 로그를 읽기 좋게, 민감 정보는 가려서">
+<meta property="og:description" content="어노테이션 하나로 파라미터, 반환값, 실행 시간, HTTP 응답을 남기고 토큰과 비밀번호는 기본으로 가리는 Spring 로깅 라이브러리">
+<link rel="alternate" hreflang="ko" href="https://cassiiopeia.github.io/suh-logger/"><link rel="alternate" hreflang="en" href="https://cassiiopeia.github.io/suh-logger/en.html">
+<link rel="icon" href="img/mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="img/manrope-latin.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent:#0f8a5f;--accent-deep:#0a6b49;--tint:#dcf2e6;--ring:#cdeedd}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">suh-logger</a>
+  <nav aria-label="페이지 안 이동"><a href="#features">특징</a><a href="#start">시작하기</a><a href="#support">지원 환경</a><a href="#faq">질문</a></nav>
+  <nav aria-label="다른 페이지"><a href="en.html" hreflang="en" lang="en">English</a><a class="pill" href="https://github.com/Cassiiopeia/suh-logger">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <p class="tag">Spring Boot 3·4 로깅 라이브러리</p>
+      <h1>로그는 읽기 좋게,<br><em>비밀번호는<svg viewBox="0 0 253 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17Q128 -3 248 10Q173 9 123 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg></em> 가려서</h1>
+      <p class="lead"><code>@LogMonitor</code> 하나면 파라미터, 반환값, 실행 시간, HTTP 응답이 프로젝트의 로그 설정 그대로 남습니다. 토큰과 비밀번호는 어디에 숨어 있어도 기본으로 <code>****</code>가 됩니다.</p>
+      <div class="actions"><a class="pill" href="#start">1분 만에 붙이기 <span aria-hidden="true">↓</span></a><a href="#features">무엇이 남는지 보기 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="stage"><div class="tape"></div><figure class="win paper"><figcaption><i></i><i></i><i></i><span>AuthService.java</span></figcaption><pre><code><span class="mu">// 메서드 하나, 어노테이션 하나</span>
+<span class="ac">@LogMonitor</span>
+<span class="ac">public</span> LoginResponse login(LoginRequest req) {
+    <span class="ac">return</span> authService.issue(req);
+}</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>console</span></figcaption><pre><code>POST /api/login <span class="ok">-&gt; 200</span> (12ms) rid=3f9a1c2e
+body={"username":"suh",
+      "password":<span class="warn">"****"</span>,
+      "accessToken":<span class="warn">"****"</span>}
+<span class="mu">[TIME] AuthService.login : 4 ms</span></code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="say"><div class="wrap quote"><span class="badge" aria-hidden="true">L</span><blockquote>로그에 토큰이 찍힌 걸 운영 중에 발견한 적 있다면, 이제 의존성 하나로 끝냅니다.</blockquote></div></section>
+  <section id="features" class="wrap">
+    <div class="intro"><h2>붙이는 건 한 줄, 남는 건 필요한 만큼</h2><p class="lead">설정 없이도 안전한 기본값으로 동작하고, 운영에서 필요한 건 옵션 몇 줄로 켭니다.</p></div>
+    <div class="cards"><article class="card"><b aria-hidden="true">01</b><h3>어노테이션 하나</h3><p>메서드나 클래스에 <code>@LogMonitor</code>만 붙이면 됩니다. 결과만 빼려면 <code>@LogCall(result = false)</code>, 시간만 보려면 <code>@LogTime</code>.</p></article><article class="card"><b aria-hidden="true">02</b><h3>기본이 안전</h3><p>비밀번호, 토큰, 시크릿, 인증 헤더는 중첩 DTO나 JSON 본문 깊은 곳에 있어도 <code>****</code>로 가려집니다.</p></article><article class="card"><b aria-hidden="true">03</b><h3>운영 친화</h3><p>요청당 한 줄 로그, 처리 시간, 느린 요청과 5xx는 WARN, <code>/actuator/**</code> 제외, MDC 요청 ID까지 지원합니다.</p></article><article class="card"><b aria-hidden="true">04</b><h3>내 로그 설정 그대로</h3><p>SLF4J와 Logback 설정을 건드리지 않습니다. 이미 쓰던 출력 형식과 파일 위치에 그대로 남습니다.</p></article><article class="card"><b aria-hidden="true">05</b><h3>어디서나</h3><p>Spring Boot 3·4, WebFlux, Kotlin, Boot 없는 Spring, 순수 Java까지. 환경마다 CI에서 E2E로 확인합니다.</p></article><article class="card"><b aria-hidden="true">06</b><h3>바꿔 끼울 수 있게</h3><p><code>TypeHandler</code>, <code>HttpLogFormatter</code>, <code>JsonCodec</code>을 빈으로 등록하면 타입 처리, 형식, JSON 라이브러리를 바꿀 수 있습니다.</p></article></div>
+  </section>
+  <section id="start">
+    <div class="wrap chapter">
+      <div><h2>1분 만에 붙이기</h2><p class="lead">최신 버전은 <a href="https://github.com/Cassiiopeia/suh-logger/releases">Releases</a>에서 확인하세요. 2.x에서 올린다면 <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/migration-3.0.md">마이그레이션 가이드</a>를 먼저 읽어 주세요.</p></div>
+      <ol><li><h3>의존성을 추가합니다</h3><p><code>x.x.x</code>는 최신 버전으로 바꿔 주세요.</p><div class="switch" role="group" aria-label="형식 고르기"><label><input type="radio" name="tab0" value="0" checked><span>Gradle</span></label><label><input type="radio" name="tab0" value="1"><span>Maven</span></label></div><div class="command"><code data-tab="0">implementation &#x27;kr.suhsaechan:suh-logger-spring-boot-starter:x.x.x&#x27;</code><code data-tab="1">&lt;dependency&gt;
+  &lt;groupId&gt;kr.suhsaechan&lt;/groupId&gt;
+  &lt;artifactId&gt;suh-logger-spring-boot-starter&lt;/artifactId&gt;
+  &lt;version&gt;x.x.x&lt;/version&gt;
+&lt;/dependency&gt;</code><button type="button" hidden>복사</button></div><small role="status"></small></li><li><h3>로그를 남길 곳에 붙입니다</h3><p>클래스에 붙이면 모든 public 메서드가, 메서드에 붙이면 그 메서드만 기록됩니다.</p><div class="command"><code data-tab="0">@Service
+@LogMonitor
+public class OrderService { ... }</code><button type="button" hidden>복사</button></div><small role="status"></small></li><li><h3>운영에서는 한 줄 형식으로</h3><p>모든 설정은 선택입니다. 운영 권장값은 이렇습니다.</p><div class="command"><code data-tab="0">suh-logger:
+  format: line
+  response-body: error-only
+  slow-threshold-ms: 500
+  request-id:
+    enabled: true</code><button type="button" hidden>복사</button></div><small role="status"></small></li></ol>
+    </div>
+  </section>
+  <section id="support" class="wrap chapter"><div><h2>지원 환경</h2><p class="lead">매 PR마다 Java 17과 21에서 예제 앱을 띄워 확인합니다.</p></div><div><table><thead><tr><th scope="col">환경</th><th scope="col">상태</th></tr></thead><tbody><tr><th scope="row">Spring Boot 3, Spring MVC</th><td><span class="ok">매 PR 검증</span></td></tr><tr><th scope="row">Spring Boot 4, Spring 7, Jackson 3</th><td><span class="ok">매 PR 검증</span></td></tr><tr><th scope="row">Spring WebFlux</th><td><span class="ok">매 PR 검증</span></td></tr><tr><th scope="row">배치, 워커 (웹 없음)</th><td><span class="ok">매 PR 검증</span></td></tr><tr><th scope="row">Kotlin (<code>suspend</code> 포함)</th><td><span class="ok">매 PR 검증</span></td></tr><tr><th scope="row">Boot 없는 Spring (XML, JavaConfig)</th><td><span class="ac">예제와 문서</span></td></tr><tr><th scope="row">순수 Java (<code>suh-logger-core</code>)</th><td><span class="ac">예제와 문서</span></td></tr><tr><th scope="row"><code>javax</code> 레거시 (Boot 2, Java 8)</th><td><span class="warn">예정</span></td></tr></tbody></table><p class="reads">예제 앱은 <a href="https://github.com/Cassiiopeia/suh-logger/tree/main/examples">examples</a> 폴더에 있습니다.</p></div></section>
+  <section class="wrap chapter" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <div><details><summary>가리는 필드를 더 넣을 수 있나요?</summary><p><code>suh-logger.masking.mask-fields</code>에 필드 이름을 더하면 기본 목록에 추가됩니다. 이메일, 전화번호, 주소처럼 개인정보 묶음은 <code>presets: [ pii ]</code>로 켭니다.</p></details><details><summary>응답 본문이 너무 길게 남아요.</summary><p><code>response-body: error-only</code>로 4xx와 5xx만 본문을 남기고, <code>max-response-body-size</code>로 길이를 자릅니다.</p></details><details><summary>Kotlin에서 로그가 안 남아요.</summary><p><code>kotlin-spring</code> 플러그인을 적용해 주세요. 클래스가 final이면 프록시를 걸 수 없고, 기동할 때 경고가 남습니다.</p></details><details><summary>2.x 좌표를 그대로 써도 되나요?</summary><p>기존 좌표 <code>kr.suhsaechan:suh-logger</code>도 동작합니다. 기본값이 바뀐 부분은 <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/migration-3.0.md">마이그레이션 가이드</a>에 정리했어요.</p></details><details><summary>문서는 어디에 있나요?</summary><p><a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/quick-start.md">빠른 시작</a>, <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/configuration.md">설정</a>, <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/masking.md">마스킹</a>, <a href="https://github.com/Cassiiopeia/suh-logger/blob/main/docs/ko/troubleshooting.md">문제 해결</a> 문서가 저장소에 있습니다.</p></details></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img width="40" height="40" src="img/mark.svg" alt="">suh-logger</a>
+    <a href="https://github.com/Cassiiopeia/suh-logger">소스</a><a href="https://github.com/Cassiiopeia/suh-logger/tree/main/docs/ko">문서</a><a href="https://github.com/Cassiiopeia/suh-logger/releases">릴리스</a><a href="https://github.com/Cassiiopeia/suh-logger/issues">이슈</a>
+    <a href="#top">맨 위로 ↑</a>
+    <small>MIT License. 만든 사람 @Cassiiopeia.</small>
+  </div>
+</footer>
+<script>
+  // 고른 탭의 명령만 보이고, 복사도 보이는 그 명령만 한다.
+  for (const step of document.querySelectorAll('#start li')) {
+    const button = step.querySelector('.command button');
+    if (!button) continue;
+    const status = step.querySelector('[role=status]');
+    const visible = () => {
+      const picked = step.querySelector('input:checked');
+      return step.querySelector(`code[data-tab="${picked ? picked.value : 0}"]`);
+    };
+    const show = () => step.querySelectorAll('.command code').forEach(code => code.hidden = code !== visible());
+    show();
+    step.addEventListener('change', () => { show(); status.textContent = ''; });
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(visible().innerText); status.textContent = "복사했어요."; }
+      catch { status.textContent = "복사하지 못했어요. 직접 선택해 주세요."; }
+    });
+  }
+  // 글은 숨기지 않고, 카드가 처음 보일 때만 살짝 내려앉는다.
+  if ('IntersectionObserver' in window) {
+    const land = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('land'); land.unobserve(entry.target); }
+    }, {threshold: 0.25});
+    document.querySelectorAll('.quote, .card').forEach(item => land.observe(item));
+  }
+</script>
+</body>
+</html>
