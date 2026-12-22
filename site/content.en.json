@@ -19,6 +19,7 @@
     "support": "Support",
     "faq": "FAQ"
   },
+  "docs": {"label": "Docs", "href": "https://github.com/Cassiiopeia/suh-logger/tree/main/docs/en"},
   "other": {
     "href": "./",
     "lang": "ko",

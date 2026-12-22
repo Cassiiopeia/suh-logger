@@ -10,6 +10,7 @@
   "skip": "본문으로 건너뛰기",
   "nav_label": "페이지 안 이동", "links_label": "다른 페이지",
   "nav": {"features": "특징", "start": "시작하기", "support": "지원 환경", "faq": "질문"},
+  "docs": {"label": "문서", "href": "https://github.com/Cassiiopeia/suh-logger/tree/main/docs/ko"},
   "other": {"href": "en.html", "lang": "en", "name": "English"},
   "alternates": [{"lang": "ko", "href": "https://cassiiopeia.github.io/suh-logger/"}, {"lang": "en", "href": "https://cassiiopeia.github.io/suh-logger/en.html"}],
   "hero": {
