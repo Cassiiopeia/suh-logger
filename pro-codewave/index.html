@@ -29,20 +29,20 @@
       <p class="tag">CLI · GitHub Action · Agent skill</p>
       <h1>See how far<br><em>one line<svg viewBox="0 0 253 24" aria-hidden="true"><path d="M4 17Q128 -3 248 10Q173 9 123 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg></em> spreads, before you commit</h1>
       <p class="lead">ProCodeWave reads your git diff and finds risky patterns, missed sibling changes and SQL → Java → UI impact paths. No server, no API key. Deepest on Java, Spring, MyBatis and JSP.</p>
-      <div class="actions"><a class="pill" href="#start">Get started <span aria-hidden="true">↗</span></a><a href="https://github.com/Cassiiopeia/pro-codewave#readme">Read the docs <span aria-hidden="true">↗</span></a></div>
+      <div class="actions"><a class="pill" href="#start">Get started <span aria-hidden="true">↓</span></a><a href="https://github.com/Cassiiopeia/pro-codewave#readme">Read the docs <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="stage"><div class="tape"></div><figure class="win paper"><figcaption><i></i><i></i><i></i><span>OrderMapper.xml</span></figcaption><pre><code><span class="mu">&lt;!-- one changed line --&gt;</span>
 &lt;select id="selectOrders" resultType="Order"&gt;
   SELECT ID, AMOUNT FROM TB_ORDER
 <span class="bad">- ORDER BY ID</span>
 <span class="ok">+ ORDER BY ${sort}</span>
-&lt;/select&gt;</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>pro-codewave review --working</span></figcaption><pre><code>ProCodeWave  <span class="warn">Check before merging: 1 finding</span>
+&lt;/select&gt;</code></pre></figure><figure class="win ink"><figcaption><i></i><i></i><i></i><span>pro-codewave review --working</span></figcaption><pre><code>ProCodeWave <span class="warn">Check before merging: 1 finding</span>
 <span class="mu">High 1 · 1 file · working tree · java-web</span>
  
-  1. <span class="bad">High</span>  Unbound substitution ${sort} in SQL XML
-       OrderMapper.xml:5
-       <span class="mu">│</span> ORDER BY ${sort}
-       <span class="mu">java-web.sql-injection-hint</span></code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
+1. <span class="bad">High</span> Unbound substitution ${sort} in SQL XML
+   OrderMapper.xml:5
+   <span class="mu">│</span> ORDER BY ${sort}
+   <span class="mu">java-web.sql-injection-hint</span></code></pre></figure><svg class="sparks" aria-hidden="true" viewBox="0 0 88 96"><path fill="#ffca32" stroke="#171722" stroke-width="3" d="M38 5Q41 39 71 44Q39 49 35 83Q31 49 4 44Q34 39 38 5Z"/><path fill="var(--accent)" d="M71 60Q73 75 88 77Q74 80 71 95Q68 80 54 77Q69 74 71 60Z"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 82 68"><path d="m10 38 4-31m12 34L51 9M40 54l35-8" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg></div>
   </section>
   
   <section id="features" class="wrap">
@@ -87,7 +87,7 @@ pro-codewave config set lang ko --global</code><button type="button" hidden>Copy
       const picked = step.querySelector('input:checked');
       return step.querySelector(`code[data-tab="${picked ? picked.value : 0}"]`);
     };
-    const show = () => step.querySelectorAll('code').forEach(code => code.hidden = code !== visible());
+    const show = () => step.querySelectorAll('.command code').forEach(code => code.hidden = code !== visible());
     show();
     step.addEventListener('change', () => { show(); status.textContent = ''; });
     button.hidden = false;
