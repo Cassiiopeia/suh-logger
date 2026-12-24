@@ -10,7 +10,7 @@ servlet = "6.1.0"
 aspectj = "1.9.27"
 junit = "6.1.3"
 logback = "1.6.8"
-reactor = "3.7.4"
+reactor = "3.9.1"
 archunit = "1.5.1"
 
 [libraries]
