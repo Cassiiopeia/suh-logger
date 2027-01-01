@@ -42,7 +42,7 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       # 배포 바이트코드는 항상 Java 17 — toolchain만 바꿔 다른 JDK에서 실행·테스트한다
       - name: Build, unit tests, architecture rules, examples E2E
